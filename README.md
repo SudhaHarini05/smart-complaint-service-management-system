@@ -1,275 +1,244 @@
+<div align="center">
+
 # Smart Complaint & Service Management System
 
-A full-stack web application that helps users submit and track
-complaints while allowing administrators to manage staff, assign
-complaints, and monitor service progress.
+A role-based complaint management platform that helps users raise service complaints, administrators manage staff and assignments, and staff track complaints through resolution.
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://smart-complaint-service-management-system.onrender.com/)
+[![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![MySQL](https://img.shields.io/badge/Database-MySQL%20%2F%20TiDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+
+**[Open Live Application](https://smart-complaint-service-management-system.onrender.com/)**
+
+</div>
+
+---
 
 ## Overview
 
-The **Smart Complaint & Service Management System** provides a
-centralized workflow for handling service requests:
+The **Smart Complaint & Service Management System** is a full-stack web application designed to streamline complaint handling. It provides separate experiences for users, administrators, and staff members, with secure authentication and a complaint-status workflow.
 
-1.  A user registers and signs in.
-2.  The user submits a complaint and tracks its status.
-3.  An administrator views complaints and assigns them to staff.
-4.  Staff members view assigned complaints and update their progress.
-5.  Complaint history records status changes for tracking.
+Users can submit and track complaints. Administrators can view complaints, manage staff, and assign work. Staff members can view their assigned complaints and update their progress.
+
+## Screenshots
+
+> The images below are loaded from the `screenshots/` folder in this repository. Keep the filenames the same, or update the paths here to match your actual image filenames.
+
+### Login
+![Login page](screenshots/login.png)
+
+### Registration
+![Registration page](screenshots/register.png)
+
+### User Dashboard
+![User dashboard](screenshots/user-dashboard.png)
+
+### Admin Dashboard
+![Admin dashboard](screenshots/admin-dashboard.png)
+
+### Staff Dashboard
+![Staff dashboard](screenshots/staff-dashboard.png)
+
+### Complaint History
+![Complaint history](screenshots/complaint-history.png)
+
+## Live Demo
+
+**Live application:** https://smart-complaint-service-management-system.onrender.com/
+
+The application is deployed on Render. As it uses a free web-service instance, it may take a little time to respond after a period of inactivity.
 
 ## Features
 
 ### User
-
--   Register and log in securely.
--   Submit complaints with a title, description, category, and priority.
--   View submitted complaints and their current status.
--   View complaint status history.
+- Register and log in securely.
+- Submit new service complaints.
+- View submitted complaints and their current status.
+- Review complaint status history.
 
 ### Administrator
-
--   View complaint statistics.
--   View and monitor submitted complaints.
--   Add existing registered users as staff members.
--   Assign complaints to staff members.
+- Access the administrator dashboard.
+- View and manage submitted complaints.
+- Add and view staff members.
+- Assign complaints to staff members.
+- Monitor complaint progress.
 
 ### Staff
+- Access the staff dashboard.
+- View complaints assigned to them.
+- Update complaint status as work progresses.
 
--   View assigned complaints.
--   Track assigned-work statistics.
--   Update complaint status, including progress and resolution.
--   Add remarks when updating a complaint, where supported by the
-    application.
+### Security and workflow
+- JWT-based authentication.
+- Role-based access for `USER`, `STAFF`, and `ADMIN`.
+- Passwords handled through Spring Security.
+- Complaint workflow: `SUBMITTED` → `ASSIGNED` → `IN_PROGRESS` → `RESOLVED`.
+- Additional supported statuses: `CLOSED`, `REJECTED`.
 
 ## Technology Stack
 
-  Layer            Technologies
-  ---------------- ------------------------------------
-  Frontend         HTML, CSS, Bootstrap 5, JavaScript
-  Backend          Java, Spring Boot
-  Persistence      Spring Data JPA, Hibernate
-  Database         MySQL
-  Authentication   Spring Security, JWT
-  Build tool       Maven
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript, Bootstrap |
+| Backend | Java, Spring Boot |
+| Security | Spring Security, JWT |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | MySQL-compatible database (TiDB Cloud used for deployment) |
+| Build tool | Maven |
+| Deployment | Render (Docker) |
 
-## Application Workflow
+## Application Architecture
 
-``` text
-User registers / logs in
-          |
-          v
-User submits a complaint
-          |
-          v
-Administrator reviews complaint
-          |
-          v
-Administrator assigns staff
-          |
-          v
-Staff updates complaint status
-          |
-          v
-User tracks complaint and history
+```text
+Browser
+   |
+   | HTML / CSS / Bootstrap / JavaScript
+   v
+Spring Boot Application
+   |
+   | REST API + JWT Authentication
+   v
+Spring Security
+   |
+   | Spring Data JPA / Hibernate
+   v
+MySQL-compatible Database (MySQL / TiDB)
 ```
 
-Typical complaint status flow:
+## Main API Endpoints
 
-`SUBMITTED → ASSIGNED → IN_PROGRESS → RESOLVED`
+All protected endpoints require a valid JWT bearer token, except registration and login.
 
-Other statuses supported by the application may include `CLOSED` and
-`REJECTED`.
-
-## Project Structure
-
-The project follows a standard Spring Boot Maven layout. The main
-application code is under:
-
-``` text
-src/
-└── main/
-    ├── java/com/example/complaint_management/
-    │   ├── config/
-    │   ├── controller/
-    │   ├── dto/
-    │   ├── entity/
-    │   ├── enums/
-    │   ├── repository/
-    │   └── service/
-    └── resources/
-        ├── application.properties
-        └── static/
-            ├── css/
-            ├── js/
-            ├── pages/
-            └── index.html
-```
-
-The exact package contents may evolve as the project is developed.
-
-## Prerequisites
-
-Install the following before running the application locally:
-
--   JDK 21 or a compatible newer JDK.
--   MySQL Server.
--   Git.
--   A code editor such as Visual Studio Code.
-
-The project includes the Maven Wrapper, so a separate Maven installation
-is not required.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Authenticate and obtain a token |
+| POST | `/api/complaints/submit` | Submit a complaint |
+| GET | `/api/complaints/my` | Get the logged-in user's complaints |
+| GET | `/api/complaints` | View complaints (admin) |
+| GET | `/api/complaints/{complaintId}` | Get complaint details |
+| POST | `/api/assignments/assign/{complaintId}` | Assign a complaint to staff |
+| GET | `/api/assignments/my` | Get the logged-in staff member's assignments |
+| PUT | `/api/workflow/status/{complaintId}` | Update complaint status |
+| GET | `/api/workflow/history/{complaintId}` | View complaint status history |
+| POST | `/api/staff` | Add a staff member |
+| GET | `/api/staff` | View staff members |
 
 ## Run Locally
 
+### Prerequisites
+
+- Java JDK 21 or later
+- Git
+- MySQL 8 or a compatible MySQL-protocol database
+- An IDE such as Visual Studio Code or IntelliJ IDEA (optional)
+
 ### 1. Clone the repository
 
-Replace `<your-github-username>` with your GitHub username.
-
-``` bash
-git clone https://github.com/<your-github-username>/smart-complaint-service-management-system.git
+```bash
+git clone https://github.com/SudhaHarini05/smart-complaint-service-management-system.git
 cd smart-complaint-service-management-system
 ```
 
-If you use a different repository name, update the URL and folder name
-accordingly.
+### 2. Create the database
 
-### 2. Create the MySQL database
+Create a database in MySQL:
 
-Log in to MySQL and run:
-
-``` sql
+```sql
 CREATE DATABASE complaint_management_db;
 ```
 
+The application uses Hibernate schema updates (`spring.jpa.hibernate.ddl-auto=update`) to create/update the required tables when it starts.
+
 ### 3. Configure environment variables
 
-Configure your local database credentials and JWT secret outside source
-control.
+Set these environment variables before starting the application. Use your own database username, password, and a strong JWT secret. Do not commit credentials or secrets to GitHub.
 
-For Windows PowerShell:
+**Windows PowerShell example:**
 
-``` powershell
+```powershell
 $env:DB_URL="jdbc:mysql://localhost:3306/complaint_management_db"
 $env:DB_USERNAME="root"
 $env:DB_PASSWORD="your_mysql_password"
 $env:JWT_SECRET="replace_with_a_long_random_secret"
 ```
 
-For macOS/Linux:
-
-``` bash
-export DB_URL="jdbc:mysql://localhost:3306/complaint_management_db"
-export DB_USERNAME="root"
-export DB_PASSWORD="your_mysql_password"
-export JWT_SECRET="replace_with_a_long_random_secret"
-```
-
-Ensure `src/main/resources/application.properties` reads these
-environment variables. For example:
-
-``` properties
-spring.application.name=complaint-management
-
-spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/complaint_management_db}
-spring.datasource.username=${DB_USERNAME:root}
-spring.datasource.password=${DB_PASSWORD}
-
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-spring.jpa.properties.hibernate.format_sql=true
-
-app.jwt.secret=${JWT_SECRET}
-app.jwt.expiration=86400000
-```
-
-If your current configuration uses different property names, keep them
-consistent with the environment variables you set. Never commit real
-passwords, API keys, or JWT secrets.
+For a cloud MySQL-compatible database, use the connection URL and TLS settings supplied by that database provider.
 
 ### 4. Start the application
 
-**Windows PowerShell:**
+On Windows:
 
-``` powershell
+```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-**macOS/Linux:**
+On macOS/Linux:
 
-``` bash
+```bash
 ./mvnw spring-boot:run
 ```
 
-### 5. Open the application
+Open the application at:
 
-Visit:
-
-``` text
-http://localhost:8080/
+```text
+http://localhost:8080
 ```
 
-The application serves its frontend pages from the Spring Boot static
-resources.
+## Database Notes
 
-## Main Pages
+The application uses a MySQL-compatible database. The deployed version uses TiDB Cloud through its MySQL-compatible connection interface. For local development, a local MySQL database can be used.
 
-  -----------------------------------------------------------------------------------------
-  Page                                Local URL
-  ----------------------------------- -----------------------------------------------------
-  Login                               `http://localhost:8080/`
-
-  Registration                        `http://localhost:8080/pages/register.html`
-
-  User Dashboard                      `http://localhost:8080/pages/user-dashboard.html`
-
-  Admin Dashboard                     `http://localhost:8080/pages/admin-dashboard.html`
-
-  Staff Dashboard                     `http://localhost:8080/pages/staff-dashboard.html`
-
-  Staff Management                    `http://localhost:8080/pages/staff-management.html`
-  -----------------------------------------------------------------------------------------
-
-Dashboard access is controlled by the application's authentication and
-authorization rules. Signing in with the appropriate role is required.
-
-## Security Notes
-
--   Do not commit database passwords, JWT secrets, or other credentials.
--   Keep local environment files out of version control.
--   Use a strong, randomly generated JWT secret outside development.
--   Configure production database credentials and secrets through the
-    deployment platform's environment-variable settings.
--   Review CORS, HTTPS, database access, and production security
-    configuration before deploying publicly.
+The application creates and updates its tables through Hibernate. For production deployments, configure database credentials and the JWT secret as environment variables in the hosting platform rather than hardcoding them in source files.
 
 ## Deployment
 
-Deployment configuration is environment-specific. Before deploying,
-prepare:
+The application is containerized with a `Dockerfile` and deployed as a Render Web Service. The deployed service reads its database connection details and JWT secret from environment variables.
 
--   A hosted MySQL database.
--   Production environment variables for the database URL, username,
-    password, and JWT secret.
--   A Java runtime compatible with the project.
--   A deployment service that can build and run the Spring Boot
-    application.
+- **Hosting:** Render
+- **Database:** TiDB Cloud Starter
+- **Container:** Docker
+- **Application port:** Uses the `PORT` environment variable when provided by the hosting platform.
 
-Update this section with the live application URL and deployment
-instructions once deployment is complete.
+Free hosting services and database tiers have usage limits and availability constraints. Check the provider dashboards for current limits.
 
-**Live Demo:** *Coming soon*
+## Repository Structure
 
-## Future Improvements
+```text
+complaint-management/
+├── screenshots/
+├── src/
+│   └── main/
+│       ├── java/
+│       └── resources/
+├── .gitignore
+├── Dockerfile
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── README.md
+```
 
-Potential enhancements include: - More detailed admin analytics and
-reporting. - Search, filtering, and pagination for complaints. - Email
-or in-app notifications. - More comprehensive automated tests. -
-Production-grade logging and monitoring.
+*The exact package and resource subfolders are omitted here for readability.*
+
+## Future Enhancements
+
+- Email notifications for complaint assignment and status changes.
+- Complaint search, filtering, and pagination.
+- File and image attachments for complaints.
+- Dashboard analytics and downloadable reports.
+- Automated tests and expanded validation.
 
 ## Author
 
-**Sudha Harini**
+**Sudha Harini**  
+B.Tech — Computer Science and Engineering
 
-## License
+---
 
-No license has been specified yet. All rights are reserved unless a
-license is added to this repository.
+<div align="center">
+
+© 2026 Smart Complaint & Service Management System. Built By Sudha Harini.
+
+</div>
