@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management | SmartResolve</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        :root {
+            --midnight: #0B0B0C;
+            --blue: #093E78;
+            --lime: #B7F34A;
+            --card: #15171B;
+            --muted: #A5AAB3;
+            --border: rgba(255,255,255,0.09);
+        }
+
+        body {
+            background: var(--midnight);
+            color: #F5F7FA;
+            min-height: 100vh;
+        }
+
+        .management-navbar {
+            background: #101216;
+            border-bottom: 1px solid var(--border);
+            padding: 17px 5%;
+        }
+
+        .brand {
+            color: var(--lime);
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .back-btn {
+            border: 1px solid var(--lime);
+            color: var(--lime);
+            border-radius: 9px;
+            padding: 9px 17px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--lime);
+            color: var(--midnight);
+        }
+
+        .page-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 45px 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 32px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h1 span {
+            color: var(--lime);
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .management-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+        }
+
+        .card-heading {
+            padding: 21px 25px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(9,62,120,0.16);
+        }
+
+        .card-heading h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 6px 0 0;
+        }
+
+        .card-content {
+            padding: 28px;
+        }
+
+        .form-label {
+            color: #E8EAF0;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-control,
+        .form-select {
+            background: #0E1116;
+            color: #FFFFFF;
+            border: 1px solid #343A44;
+            border-radius: 9px;
+            padding: 12px 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: #0E1116;
+            color: #FFFFFF;
+            border-color: var(--lime);
+            box-shadow: 0 0 0 3px rgba(183,243,74,0.12);
+        }
+
+        .form-control::placeholder {
+            color: #777F8C;
+        }
+
+        .form-select option {
+            background: #15171B;
+            color: white;
+        }
+
+        .form-text {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .add-btn {
+            background: var(--lime);
+            color: #10130B;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 24px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #A5DF36;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(183,243,74,0.15);
+        }
+
+        #message {
+            font-weight: 600;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .staff-table {
+            min-width: 650px;
+            margin: 0;
+            color: #E9EDF3;
+            vertical-align: middle;
+        }
+
+        .staff-table thead th {
+            background: #093E78;
+            color: #FFFFFF;
+            padding: 16px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .staff-table tbody td {
+            background: #15171B;
+            color: #D9DEE7;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .staff-table tbody tr:hover td {
+            background: #1D222A;
+        }
+
+        .staff-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .staff-id {
+            color: var(--lime) !important;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            color: var(--muted) !important;
+            padding: 30px !important;
+            text-align: center;
+        }
+
+        .app-footer {
+            background: #101216;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            padding: 20px 12px;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .app-footer strong {
+            color: var(--lime);
+        }
+
+        @media (max-width: 576px) {
+            .management-navbar {
+                padding: 14px 16px;
+            }
+
+            .brand {
+                font-size: 17px;
+            }
+
+            .back-btn {
+                font-size: 12px;
+                padding: 8px 11px;
+            }
+
+            .page-container {
+                padding: 30px 14px;
+            }
+
+            .card-content {
+                padding: 20px 16px;
+            }
+
+            .card-heading {
+                padding: 18px;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar management-navbar">
+    <div class="container-fluid p-0">
+        <span class="brand">SmartResolve</span>
+
+        <a href="/pages/admin-dashboard.html" class="btn back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <h1>Staff <span>Management</span></h1>
+        <p>Add staff members, assign departments and manage your service team.</p>
+    </div>
+
+    <!-- Add Staff Form -->
+    <section class="management-card">
+
+        <div class="card-heading">
+            <h4>＋ Add New Staff Member</h4>
+            <p>Register an existing user as a staff member.</p>
+        </div>
+
+        <div class="card-content">
+
+            <form id="staffForm">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Existing User Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="Enter registered user's email"
+                            required
+                        >
+
+                        <div class="form-text">
+                            The user must register an account before being added as staff.
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Department</label>
+
+                        <select id="department" class="form-select" required>
+                            <option value="">Select Department</option>
+                            <option value="Technical Support">Technical Support</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="General Services">General Services</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Designation</label>
+
+                        <input
+                            type="text"
+                            id="designation"
+                            class="form-control"
+                            placeholder="Example: Support Engineer"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn add-btn">
+                            Add Staff Member →
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+            <div id="message" class="mt-3"></div>
+
+        </div>
+    </section>
+
+    <!-- Staff List -->
+    <section class="management-card">
+
+        <div class="card-heading">
+            <h4>Existing Staff Members</h4>
+            <p>View your registered service team and their details.</p>
+        </div>
+
+        <div class="card-content">
+
+            <div class="table-container">
+                <table class="table staff-table">
+
+                    <thead>
+                        <tr>
+                            <th>Staff ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="staffTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Loading staff members...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="app-footer">
+    © 2026 Smart Complaint &amp; Service Management System. Built By
+    <strong>Sudha Harini.</strong>
+</footer>
+
+<script src="/js/staff.js"></script>
+
+</body>
+</html>

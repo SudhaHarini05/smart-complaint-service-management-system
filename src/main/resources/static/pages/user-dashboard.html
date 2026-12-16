@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard | SmartResolve</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        body {
+            background: #0B0B0C;
+            color: #F5F7FA;
+        }
+
+        .dashboard-navbar {
+            background: #111419;
+            border-bottom: 1px solid #292D35;
+            padding: 16px 5%;
+        }
+
+        .dashboard-navbar .navbar-brand {
+            color: #B7F34A;
+            font-weight: 800;
+            font-size: 21px;
+        }
+
+        .welcome-banner {
+            padding: 30px;
+            border-radius: 18px;
+            background: linear-gradient(120deg, #093E78, #15171B);
+            border: 1px solid rgba(183,243,74,0.2);
+            margin-bottom: 30px;
+        }
+
+        .welcome-banner h1 {
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .welcome-banner h1 span {
+            color: #B7F34A;
+        }
+
+        .welcome-banner p {
+            color: #C2CBD7;
+            margin: 0;
+        }
+
+        .section-heading {
+            color: #B7F34A;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(145deg, #191C22, #121419);
+            border: 1px solid #292D35;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+            height: 100%;
+        }
+
+        .dashboard-card:hover {
+            border-color: rgba(183,243,74,0.4);
+        }
+
+        .dashboard-card .form-control,
+        .dashboard-card .form-select {
+            background: #0D0F13;
+            border: 1px solid #303540;
+            color: white;
+            border-radius: 9px;
+            padding: 12px;
+        }
+
+        .dashboard-card .form-control:focus,
+        .dashboard-card .form-select:focus {
+            border-color: #B7F34A;
+            box-shadow: 0 0 0 3px rgba(183,243,74,0.1);
+        }
+
+        .dashboard-card .form-label {
+            color: #E1E4EA;
+            font-size: 13px;
+        }
+
+        .dashboard-card .form-control::placeholder {
+            color: #777F8B;
+        }
+
+        .submit-btn {
+            background: #B7F34A;
+            border: none;
+            color: #0B0B0C;
+            font-weight: 800;
+            padding: 12px 23px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #D0FF75;
+            transform: translateY(-2px);
+        }
+
+        .complaints-card {
+            background: #15171B;
+            border: 1px solid #292D35;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 30px;
+        }
+
+        .table {
+            color: white;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #202630;
+            color: #B7F34A;
+            border-color: #343A46;
+            font-size: 12px;
+            padding: 15px;
+        }
+
+        .table tbody td {
+            background: #15171B;
+            color: #D5D9E0;
+            border-color: #292D35;
+            padding: 14px;
+        }
+
+        .table tbody tr:hover td {
+            background: #202630;
+        }
+
+        .history-btn {
+            background: rgba(183,243,74,0.1);
+            color: #B7F34A;
+            border: 1px solid rgba(183,243,74,0.3);
+            border-radius: 7px;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .history-btn:hover {
+            background: #B7F34A;
+            color: #0B0B0C;
+        }
+
+        .modal-content {
+            background: #171A20;
+            color: white;
+            border: 1px solid #343A46;
+            border-radius: 15px;
+        }
+
+        .modal-header {
+            background: #093E78;
+            border-bottom: 1px solid #343A46;
+        }
+
+        .modal-title {
+            color: #B7F34A;
+            font-weight: 700;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #343A46;
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        .dashboard-tag {
+            display: inline-block;
+            color: #B7F34A;
+            background: rgba(183,243,74,0.08);
+            border: 1px solid rgba(183,243,74,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .app-footer {
+            background: #0B0B0C;
+            border-top: 1px solid #292D35;
+            color: #858C98;
+            text-align: center;
+            padding: 20px;
+            margin-top: 35px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 768px) {
+            .welcome-banner {
+                padding: 22px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 24px;
+            }
+
+            .dashboard-card,
+            .complaints-card {
+                padding: 17px;
+            }
+
+            .table {
+                min-width: 750px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg dashboard-navbar">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="#">
+            Smart<span style="color:white;">Resolve</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <span class="text-light small">
+                Welcome, <strong id="userName" style="color:#B7F34A;"></strong>
+            </span>
+
+            <button class="btn btn-outline-light btn-sm" onclick="logout()">
+                Logout ↗
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container py-4">
+
+    <!-- WELCOME BANNER -->
+
+    <section class="welcome-banner">
+
+        <span class="dashboard-tag">USER PORTAL</span>
+
+        <h1>
+            Your Dashboard, <span id="welcomeHeading">Welcome!</span>
+        </h1>
+
+        <p>
+            Raise concerns, monitor progress and stay informed
+            about your complaints.
+        </p>
+
+    </section>
+
+
+    <!-- COMPLAINT SUBMISSION -->
+
+    <section>
+
+        <div class="mb-3">
+            <h3 class="section-heading">＋ Submit a New Complaint</h3>
+            <p class="small">Tell us about the issue you are experiencing.</p>
+        </div>
+
+        <div class="dashboard-card">
+
+            <form id="complaintForm">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Complaint Title</label>
+
+                        <input type="text"
+                               id="title"
+                               class="form-control"
+                               placeholder="Enter complaint title"
+                               required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Category</label>
+
+                        <select id="category" class="form-select" required>
+
+                            <option value="">Select Category</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">Description</label>
+
+                        <textarea id="description"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Describe your issue in detail..."
+                                  required></textarea>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Priority Level</label>
+
+                        <select id="priority" class="form-select" required>
+
+                            <option value="">Select Priority</option>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                            <option value="URGENT">Urgent</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="formMessage"></div>
+
+
+                <button type="submit" class="submit-btn mt-2">
+                    Submit Complaint →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMPLAINT TRACKING -->
+
+    <section class="complaints-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+
+            <div>
+                <h3 class="section-heading mb-1">My Complaints</h3>
+
+                <p class="small mb-0">
+                    Track your submitted complaints and their status.
+                </p>
+            </div>
+
+            <span class="dashboard-tag mb-0">
+                COMPLAINT TRACKER
+            </span>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Submitted On</th>
+                        <th>History</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="complaintTable">
+
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            Loading complaints...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- HISTORY MODAL -->
+
+<div class="modal fade" id="historyModal" tabindex="-1">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Complaint Status History
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <p class="small">
+                    View the complete progress and updates for your complaint.
+                </p>
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Previous Status</th>
+                                <th>New Status</th>
+                                <th>Updated By</th>
+                                <th>Remarks</th>
+                                <th>Date & Time</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="historyTable">
+
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    Loading history...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline-light"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/user.js"></script>
+
+<footer class="app-footer">
+    © 2026 Smart Complaint &amp; Service Management System. Built By
+    <strong style="color:#B7F34A;">Sudha Harini.</strong>
+</footer>
+
+</body>
+</html>
